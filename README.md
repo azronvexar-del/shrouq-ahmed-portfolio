@@ -5,7 +5,8 @@ Information Systems student at Modern Academy Maadi (Class of 2027). Built as a
 data-dashboard-style site: hero KPI panel, college, six certificates with a
 full-screen viewer, an interactive Power BI-style projects dashboard (tool
 slicers, per-project KPIs/charts, GitHub links), experience timeline, skills,
-a downloadable CV, and contact links. Dark theme by default, with a light
+and contact links. The prominent "Download CV" button lives in the hero
+(home) section. Dark theme by default, with a light
 theme toggle.
 
 **Live site:** https://shrouq-ahmed-portfolio.vercel.app
@@ -67,13 +68,15 @@ python3 -m http.server 8000
   near-black GitHub buttons. Change a variable and the whole site follows.
 - **Layout / sections:** markup is in `index.html`, styles are grouped by
   section in `css/style.css` with comment banners (nav, hero, college,
-  certificates, projects dashboard, experience, skills, CV, contact, footer,
+  certificates, projects dashboard, experience, skills, contact, footer,
   lightbox; responsive rules sit at the end of each section).
 - **Images:** drop replacements into `assets/images/` keeping the same file
   names, or update the paths in `index.html` / the `CERTS` array in
   `js/main.js`.
 - **CV:** replace `assets/cv/Shrouq_Ahmed_CV.pdf` (keep the name) and the
-  "Download CV" buttons in the hero and CV section keep working.
+  prominent "Download CV" button in the hero (home) keeps working. There is
+  no separate CV section or nav link — the hero button is the only CV entry
+  point.
 
 ## Deployment
 

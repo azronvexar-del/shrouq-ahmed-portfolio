@@ -12,30 +12,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --coral:#ff6b5e; --amber:#ffb84d; --pink:#ff5da2; --mint:#3fe0b0; --violet:#9d6bff;
     --radius:18px;
     --font-h:"Space Grotesk",system-ui,sans-serif;
     --font-b:"DM Sans",system-ui,sans-serif;
     --font-m:"JetBrains Mono",ui-monospace,monospace;
   }
   html[data-theme="dark"]{
-    --bg:#150826; --bg2:#1d0c36; --panel:#221040; --panel2:#2a1550;
-    --line:rgba(196,164,255,.16); --line-strong:rgba(196,164,255,.32);
-    --text:#f5effd; --muted:#bda9dd; --faint:#8f7ab5;
-    --grid:rgba(196,164,255,.07);
-    --shadow:0 24px 60px rgba(5,0,18,.55);
-    --chip:rgba(157,107,255,.14);
-    --nav:rgba(21,8,38,.82);
+    /* dark palette: #131A2A deep navy · #34495E slate · #638CA0 steel teal · #C8EBED pale mint-cyan */
+    --bg:#131a2a; --bg2:#182335; --panel:#1e2c3f; --panel2:#273a4f;
+    --line:rgba(99,140,160,.24); --line-strong:rgba(200,235,237,.34);
+    --text:#e8f3f3; --muted:#a9bfc9; --faint:#84a0af;
+    --grid:rgba(99,140,160,.09);
+    --shadow:0 24px 60px rgba(4,8,16,.55);
+    --chip:rgba(99,140,160,.18);
+    --nav:rgba(19,26,42,.86);
+    --coral:#a9cfdd; --amber:#c8ebed; --pink:#8fb8c9; --mint:#bfe3e6; --violet:#9fc6d6;
+    --c-coral:#8fb8c9; --c-amber:#e8f4f4; --c-pink:#638ca0; --c-mint:#b7d8e2; --c-violet:#527b90;
+    --btn-a:#34495e; --btn-b:#527b90; --btn-text:#eef7f7; --btn-shadow:0 14px 32px rgba(52,73,94,.5);
+    --glow1:rgba(99,140,160,.20); --glow2:rgba(200,235,237,.08); --glow3:rgba(52,73,94,.35);
+    --tip-bg:#34495e; --tip-text:#eef7f7; --tip-line:rgba(200,235,237,.4);
+    --sel-bg:#c8ebed; --sel-text:#131a2a;
+    --tile1:linear-gradient(135deg,#527b90,#34495e);
+    --tile2:linear-gradient(135deg,#527b90,#273a4f);
+    --tile3:linear-gradient(135deg,#34495e,#527b90);
+    --tile4:linear-gradient(135deg,#273a4f,#527b90);
   }
   html[data-theme="light"]{
-    --bg:#faf6ff; --bg2:#f1e8fd; --panel:#ffffff; --panel2:#f6efff;
-    --line:rgba(88,45,160,.14); --line-strong:rgba(88,45,160,.3);
-    --text:#2a1545; --muted:#5d4785; --faint:#8a73b3;
-    --grid:rgba(88,45,160,.07);
-    --shadow:0 24px 50px rgba(74,36,140,.16);
-    --chip:rgba(124,74,220,.1);
-    --nav:rgba(250,246,255,.85);
-    --coral:#e84a3c; --amber:#d98a12; --pink:#e03e84; --mint:#0d9d74; --violet:#7c4adc;
+    /* light palette: #1A365D navy · #0C528E royal blue · #63BFF0 sky · #9AE2FA pale cyan */
+    --bg:#eef8fd; --bg2:#dff2fb; --panel:#ffffff; --panel2:#e8f5fc;
+    --line:rgba(12,82,142,.16); --line-strong:rgba(12,82,142,.34);
+    --text:#1a365d; --muted:#3d5a78; --faint:#52708d;
+    --grid:rgba(12,82,142,.07);
+    --shadow:0 24px 50px rgba(26,54,93,.16);
+    --chip:rgba(99,191,240,.20);
+    --nav:rgba(238,248,253,.88);
+    --coral:#0c528e; --amber:#1473b8; --pink:#125f9e; --mint:#0b6e8f; --violet:#1a365d;
+    --c-coral:#2f8fc7; --c-amber:#63bff0; --c-pink:#0c528e; --c-mint:#0e7aa8; --c-violet:#1a365d;
+    --btn-a:#1a365d; --btn-b:#0c528e; --btn-text:#ffffff; --btn-shadow:0 14px 32px rgba(12,82,142,.32);
+    --glow1:rgba(99,191,240,.28); --glow2:rgba(154,226,250,.4); --glow3:rgba(12,82,142,.12);
+    --tip-bg:#1a365d; --tip-text:#eef8fd; --tip-line:rgba(99,191,240,.45);
+    --sel-bg:#0c528e; --sel-text:#ffffff;
+    --tile1:linear-gradient(135deg,#0c528e,#1a365d);
+    --tile2:linear-gradient(135deg,#1473b8,#0c528e);
+    --tile3:linear-gradient(135deg,#0b6e8f,#1a365d);
+    --tile4:linear-gradient(135deg,#1a365d,#1473b8);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -57,9 +77,9 @@
   body::after{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(900px 520px at 88% -8%, rgba(255,93,162,.15), transparent 60%),
-      radial-gradient(820px 520px at -12% 30%, rgba(63,224,176,.09), transparent 60%),
-      radial-gradient(760px 620px at 65% 108%, rgba(255,184,77,.09), transparent 60%);
+      radial-gradient(900px 520px at 88% -8%, var(--glow1), transparent 60%),
+      radial-gradient(820px 520px at -12% 30%, var(--glow2), transparent 60%),
+      radial-gradient(760px 620px at 65% 108%, var(--glow3), transparent 60%);
   }
   main,footer,header{position:relative;z-index:1}
   svg{height:auto}
@@ -68,7 +88,7 @@
   p{line-height:1.65}
   a{color:inherit}
   button{font-family:inherit;cursor:pointer;min-height:2.25rem}
-  ::selection{background:var(--pink);color:#fff}
+  ::selection{background:var(--sel-bg);color:var(--sel-text)}
 
   /* ---------- nav ---------- */
   header{
@@ -135,7 +155,7 @@
     font-family:var(--font-m);font-size:12px;font-weight:500;letter-spacing:.06em;
   }
   .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,224,176,.5)}55%{box-shadow:0 0 0 7px rgba(63,224,176,0)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 55%,transparent)}55%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mint) 0%,transparent)}}
   .hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:700;margin:20px 0 6px;letter-spacing:-.01em}
   .hero h1 .grad{
     background:linear-gradient(92deg,var(--coral),var(--pink) 45%,var(--violet));
@@ -149,7 +169,7 @@
     padding:14px 24px;border-radius:13px;min-height:48px;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease;
   }
   .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:linear-gradient(120deg,var(--coral),var(--pink));color:#fff;box-shadow:0 14px 32px rgba(255,93,162,.35)}
+  .btn-primary{background:linear-gradient(120deg,var(--btn-a),var(--btn-b));color:var(--btn-text);box-shadow:var(--btn-shadow)}
   .btn-ghost{background:var(--panel);border-color:var(--line-strong);color:var(--text)}
   .sql{
     font-family:var(--font-m);font-size:13.5px;line-height:1.75;padding:16px 18px;border-radius:14px;
@@ -188,6 +208,7 @@
   .donut .track{stroke:var(--line)}
   .donut .seg{stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
   .donut-legend{font-family:var(--font-m);font-size:11.5px;color:var(--muted);line-height:2}
+  .donut-legend div{white-space:nowrap}
   .donut-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
   @media(max-width:940px){
     .hero-grid{grid-template-columns:1fr;gap:36px}
@@ -256,19 +277,19 @@
           <svg id="heroChart" viewBox="0 0 520 170" width="100%" role="img" aria-label="Illustrative line chart rising from raw data to insight">
             <defs>
               <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ff5da2" stop-opacity=".38"/>
-                <stop offset="100%" stop-color="#ff5da2" stop-opacity="0"/>
+                <stop offset="0%" style="stop-color:var(--c-pink)" stop-opacity=".38"/>
+                <stop offset="100%" style="stop-color:var(--c-pink)" stop-opacity="0"/>
               </linearGradient>
               <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#ff6b5e"/><stop offset="55%" stop-color="#ff5da2"/><stop offset="100%" stop-color="#9d6bff"/>
+                <stop offset="0%" style="stop-color:var(--c-coral)"/><stop offset="55%" style="stop-color:var(--c-pink)"/><stop offset="100%" style="stop-color:var(--c-violet)"/>
               </linearGradient>
             </defs>
             <g stroke="currentColor" opacity=".14"><path d="M0 42H520M0 84H520M0 126H520"/></g>
             <path id="heroArea" d="M8 148 C70 140 105 118 150 122 C200 126 225 92 275 88 C325 84 350 58 400 52 C445 47 485 30 512 20 L512 162 L8 162 Z" fill="url(#areaGrad)" opacity="0"/>
             <path id="heroLine" d="M8 148 C70 140 105 118 150 122 C200 126 225 92 275 88 C325 84 350 58 400 52 C445 47 485 30 512 20" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round"/>
-            <path id="heroLine2" d="M8 156 C80 152 140 146 205 138 C285 128 360 108 430 92 C465 84 492 76 512 72" fill="none" stroke="#3fe0b0" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
-            <g fill="#ffb84d"><circle cx="150" cy="122" r="4.5"/><circle cx="275" cy="88" r="4.5"/><circle cx="400" cy="52" r="4.5"/></g>
-            <circle cx="512" cy="20" r="6" fill="#9d6bff" stroke="#fff" stroke-width="2"/>
+            <path id="heroLine2" d="M8 156 C80 152 140 146 205 138 C285 128 360 108 430 92 C465 84 492 76 512 72" fill="none" style="stroke:var(--c-mint)" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <g style="fill:var(--c-amber)"><circle cx="150" cy="122" r="4.5"/><circle cx="275" cy="88" r="4.5"/><circle cx="400" cy="52" r="4.5"/></g>
+            <circle cx="512" cy="20" r="6" style="fill:var(--c-violet)" stroke="#fff" stroke-width="2"/>
           </svg>
           <div class="legend">
             <span><i style="background:linear-gradient(90deg,var(--coral),var(--pink))"></i>insight</span>
@@ -295,9 +316,9 @@
             <div class="donut-wrap">
               <svg class="donut" viewBox="0 0 100 100" role="img" aria-label="Donut chart of focus areas: analysis, visualisation, machine learning">
                 <circle class="track" cx="50" cy="50" r="40"/>
-                <circle class="seg" data-seg="0.46" data-off="0" cx="50" cy="50" r="40" stroke="#ff5da2"/>
-                <circle class="seg" data-seg="0.32" data-off="0.46" cx="50" cy="50" r="40" stroke="#ffb84d"/>
-                <circle class="seg" data-seg="0.22" data-off="0.78" cx="50" cy="50" r="40" stroke="#3fe0b0"/>
+                <circle class="seg" data-seg="0.46" data-off="0" cx="50" cy="50" r="40" style="stroke:var(--c-pink)"/>
+                <circle class="seg" data-seg="0.32" data-off="0.46" cx="50" cy="50" r="40" style="stroke:var(--c-amber)"/>
+                <circle class="seg" data-seg="0.22" data-off="0.78" cx="50" cy="50" r="40" style="stroke:var(--c-mint)"/>
               </svg>
               <div class="donut-legend">
                 <div><i style="background:var(--pink)"></i>Analysis</div>
@@ -435,24 +456,24 @@
     </div>
     <div class="skill-grid">
       <div class="skill-card panel reveal">
-        <div class="skill-head"><span class="skill-ico" style="background:rgba(255,93,162,.16);color:var(--pink)">&lt;/&gt;</span><h3>Programming</h3></div>
+        <div class="skill-head"><span class="skill-ico" style="background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink)">&lt;/&gt;</span><h3>Programming</h3></div>
         <div class="chips big"><span>Python</span><span>SQL</span><span>C++</span><span>HTML</span><span>CSS</span></div>
         <p>Querying, wrangling and scripting the analysis end to end.</p>
       </div>
       <div class="skill-card panel reveal">
-        <div class="skill-head"><span class="skill-ico" style="background:rgba(255,184,77,.16);color:var(--amber)">
+        <div class="skill-head"><span class="skill-ico" style="background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg></span><h3>Data &amp; Analytics</h3></div>
         <div class="chips big"><span>Power BI</span><span>Excel</span><span>ETL</span><span>Pandas</span><span>NumPy</span></div>
         <p>Dashboards, pivot tables and pipelines that stakeholders actually read.</p>
       </div>
       <div class="skill-card panel reveal">
-        <div class="skill-head"><span class="skill-ico" style="background:rgba(63,224,176,.15);color:var(--mint)">
+        <div class="skill-head"><span class="skill-ico" style="background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.4 6h9.2"/></svg></span><h3>Concepts</h3></div>
         <div class="chips big"><span>Machine Learning</span><span>OOP</span><span>EDA</span><span>Data Storytelling</span></div>
         <p>From exploratory analysis to models that predict what happens next.</p>
       </div>
       <div class="skill-card panel reveal">
-        <div class="skill-head"><span class="skill-ico" style="background:rgba(157,107,255,.16);color:var(--violet)">
+        <div class="skill-head"><span class="skill-ico" style="background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Languages</h3></div>
         <div class="lang-row"><span>Arabic</span><span class="lang-dots" aria-label="Native"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Native</b></div>
         <div class="lang-row"><span>English</span><span class="lang-dots" aria-label="Very good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>Very Good</b></div>
@@ -468,19 +489,19 @@
       <p>Open to data analysis opportunities, internships and freelance projects. The fastest way to reach Shrouq:</p>
       <div class="contact-grid">
         <a class="contact-card" href="mailto:sh91571571@gmail.com">
-          <span class="contact-ico" style="background:rgba(255,107,94,.16);color:var(--coral)">
+          <span class="contact-ico" style="background:color-mix(in srgb,var(--coral) 16%,transparent);color:var(--coral)">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
           <span><small>Email</small><b>sh91571571@gmail.com</b></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="contact-card" href="https://www.linkedin.com/in/shrouq-ahmed-0606a927b" target="_blank" rel="noopener">
-          <span class="contact-ico" style="background:rgba(157,107,255,.16);color:var(--violet)">
+          <span class="contact-ico" style="background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></span>
           <span><small>LinkedIn</small><b>Shrouq Ahmed</b></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="contact-card" href="https://github.com/shrouq-ahmed" target="_blank" rel="noopener">
-          <span class="contact-ico" style="background:rgba(63,224,176,.15);color:var(--mint)">
+          <span class="contact-ico" style="background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint)">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
           <span><small>GitHub</small><b>github.com/shrouq-ahmed</b></span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -525,7 +546,7 @@
   .college-badge{text-align:center}
   .college-photo{
     background:#fff;border:1px solid var(--line-strong);border-radius:16px;
-    padding:20px 18px;box-shadow:0 16px 36px rgba(5,0,18,.28);
+    padding:20px 18px;box-shadow:0 16px 36px rgba(10,20,35,.28);
   }
   .college-photo img{width:100%;height:auto;display:block}
   .college-years{font-family:var(--font-m);font-size:13px;font-weight:700;color:var(--amber);display:block;margin-top:12px;letter-spacing:.1em}
@@ -565,11 +586,11 @@
   .cert:hover .cert-img img{transform:scale(1.04)}
   .cert-zoom{
     position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
-    background:rgba(21,8,38,.78);color:#fff;backdrop-filter:blur(4px);
+    background:rgba(19,26,42,.78);color:#eef7f7;backdrop-filter:blur(4px);
   }
   .cert-grade{
     position:absolute;left:10px;top:10px;font-family:var(--font-m);font-size:12px;font-weight:700;
-    background:linear-gradient(120deg,var(--coral),var(--pink));color:#fff;padding:5px 11px;border-radius:999px;
+    background:linear-gradient(120deg,var(--btn-a),var(--btn-b));color:var(--btn-text);padding:5px 11px;border-radius:999px;
   }
   .cert-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
   .cert-body .issuer{font-family:var(--font-m);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -611,7 +632,7 @@
   }
   .slicer small{opacity:.65;font-weight:500;margin-left:5px}
   .slicer:hover{color:var(--text);border-color:var(--pink)}
-  .slicer.active{background:linear-gradient(120deg,var(--coral),var(--pink));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(255,93,162,.32)}
+  .slicer.active{background:linear-gradient(120deg,var(--btn-a),var(--btn-b));color:var(--btn-text);border-color:transparent;box-shadow:var(--btn-shadow)}
   .slicer:focus-visible,.proj-item:focus-visible,.gh-btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
   .pdash-body{display:grid;grid-template-columns:258px 1fr;min-height:560px}
   .pdash-side{border-right:1px solid var(--line);padding:20px 16px;background:var(--panel2)}
@@ -650,9 +671,9 @@
   .pdash-chart [data-tip]:hover{filter:brightness(1.25)}
   .pdash-tip{
     position:fixed;z-index:120;pointer-events:none;max-width:240px;
-    background:#1d0c36;color:#f5effd;border:1px solid rgba(196,164,255,.4);
+    background:var(--tip-bg);color:var(--tip-text);border:1px solid var(--tip-line);
     font-family:var(--font-m);font-size:12px;line-height:1.5;
-    padding:8px 12px;border-radius:10px;box-shadow:0 14px 34px rgba(5,0,18,.5);
+    padding:8px 12px;border-radius:10px;box-shadow:0 14px 34px rgba(10,20,35,.45);
   }
   .pdash-details{border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;background:var(--panel)}
   .proj-ctx{font-family:var(--font-m);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;align-self:flex-start;background:var(--chip)}
@@ -667,10 +688,10 @@
   .gh-btn{
     margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;
     text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:13px;min-height:50px;
-    background:linear-gradient(120deg,var(--coral),var(--pink));color:#fff;
-    box-shadow:0 14px 30px rgba(255,93,162,.32);transition:transform .18s ease,box-shadow .18s ease;
+    background:linear-gradient(120deg,var(--btn-a),var(--btn-b));color:var(--btn-text);
+    box-shadow:var(--btn-shadow);transition:transform .18s ease,box-shadow .18s ease;
   }
-  .gh-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(255,93,162,.42)}
+  .gh-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
   @media(max-width:1024px){.pdash-grid{grid-template-columns:1fr}}
   @media(max-width:860px){
     .pdash-body{grid-template-columns:1fr;min-height:0}
@@ -732,7 +753,7 @@
   .contact{padding:44px;text-align:left;margin-bottom:70px;overflow:hidden;position:relative}
   .contact::after{
     content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,93,162,.28),transparent 68%);pointer-events:none;
+    background:radial-gradient(circle,var(--glow1),transparent 68%);pointer-events:none;
   }
   .contact h2{font-size:clamp(30px,4.6vw,44px)}
   .grad-text{background:linear-gradient(92deg,var(--coral),var(--pink) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -757,7 +778,7 @@
 
   /* ---------- lightbox ---------- */
   .lightbox{
-    position:fixed;inset:0;z-index:200;background:rgba(12,4,26,.94);backdrop-filter:blur(8px);
+    position:fixed;inset:0;z-index:200;background:rgba(10,18,30,.94);backdrop-filter:blur(8px);
     display:flex;align-items:center;justify-content:center;
     padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
@@ -767,15 +788,15 @@
     width:100%;max-height:76vh;object-fit:contain;background:#fff;border-radius:12px;display:block;
     box-shadow:0 30px 80px rgba(0,0,0,.6);
   }
-  .lb-figure figcaption{color:#f5effd;margin-top:16px;display:flex;flex-direction:column;gap:3px;align-items:center}
+  .lb-figure figcaption{color:#e8f3f3;margin-top:16px;display:flex;flex-direction:column;gap:3px;align-items:center}
   .lb-figure figcaption b{font-family:var(--font-h);font-size:18px}
-  .lb-figure figcaption span{color:#bda9dd;font-size:13.5px}
-  .lb-count{font-family:var(--font-m);font-size:11.5px;letter-spacing:.14em;color:#8f7ab5 !important;margin-top:5px}
+  .lb-figure figcaption span{color:#a9bfc9;font-size:13.5px}
+  .lb-count{font-family:var(--font-m);font-size:11.5px;letter-spacing:.14em;color:#84a0af !important;margin-top:5px}
   .lb-btn{
     position:absolute;z-index:2;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
-    background:rgba(42,21,80,.85);border:1px solid rgba(196,164,255,.35);color:#f5effd;
+    background:rgba(52,73,94,.88);border:1px solid rgba(200,235,237,.35);color:#eef7f7;
   }
-  .lb-btn:hover{background:rgba(64,32,120,.95)}
+  .lb-btn:hover{background:rgba(99,140,160,.95)}
   .lb-close{top:18px;right:18px}
   .lb-prev{left:16px;top:50%;transform:translateY(-50%)}
   .lb-next{right:16px;top:50%;transform:translateY(-50%)}
@@ -881,18 +902,18 @@
 
 
   var EXPERIENCE = [
-    { org:"DEPI", role:"Professional Data Analysis Trainee", color:"linear-gradient(135deg,#ff5da2,#9d6bff)", now:true,
+    { org:"DEPI", role:"Professional Data Analysis Trainee", color:"var(--tile1)", now:true,
       desc:"Digital Egypt Pioneers Initiative — currently in professional training focused on data analysis and analytical thinking, building practical skills through real-world projects (including the Nokia market analysis graduation project)." },
-    { org:"Orange", role:"Data Analysis using AI Intern", color:"linear-gradient(135deg,#ff6b5e,#ffb84d)",
+    { org:"Orange", role:"Data Analysis using AI Intern", color:"var(--tile2)",
       desc:"Orange Digital Center — practical experience in AI-powered data analysis: data preparation, EDA, modelling and visualisation, completed with a 95% grade." },
-    { org:"GDG", role:"Data Analysis Intern", color:"linear-gradient(135deg,#3fe0b0,#0d9d74)",
+    { org:"GDG", role:"Data Analysis Intern", color:"var(--tile3)",
       desc:"Google Developer Groups on Campus, Modern Academy — hands-on data analysis through practical projects and analytical workflows, exploring datasets to extract meaningful insights." },
-    { org:"ITIDA", role:"Freelancer", color:"linear-gradient(135deg,#9d6bff,#5b8cff)",
+    { org:"ITIDA", role:"Freelancer", color:"var(--tile4)",
       desc:"ITIDA freelance training (ITIDA Gigs with eyouth, plus Vibe Coding for Freelancing) — professional preparation for real-world freelance work, applying analytical concepts and tools to client-ready projects." }
   ];
 
   /* ---------- project dashboard charts (thematic views, qualitative scale) ---------- */
-  var PAL = { coral:"#ff6b5e", amber:"#ffb84d", pink:"#ff5da2", mint:"#3fe0b0", violet:"#9d6bff" };
+  var PAL = { coral:"var(--c-coral)", amber:"var(--c-amber)", pink:"var(--c-pink)", mint:"var(--c-mint)", violet:"var(--c-violet)" };
   function gridLines(){
     var g = '<g stroke="currentColor" opacity=".12">';
     [40,95,150,205,260].forEach(function(y){ g += '<path d="M54 ' + y + 'H540"/>'; });
@@ -906,14 +927,14 @@
     return '<text x="20" y="150" transform="rotate(-90 20 150)" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="currentColor" opacity=".6">' + t + '</text>';
   }
   function bar(x,w,h,color,tip,delay){
-    return '<rect class="bar" style="animation-delay:' + (delay||0) + 'ms" x="' + x + '" y="' + (260-h) + '" width="' + w + '" height="' + h + '" rx="6" fill="' + color + '" data-tip="' + tip + '"/>';
+    return '<rect class="bar" style="animation-delay:' + (delay||0) + 'ms;fill:' + color + '" x="' + x + '" y="' + (260-h) + '" width="' + w + '" height="' + h + '" rx="6" data-tip="' + tip + '"/>';
   }
   function pt(cx,cy,color,tip,r,delay){
-    return '<circle class="pt" style="animation-delay:' + (delay||0) + 'ms" cx="' + cx + '" cy="' + cy + '" r="' + (r||6) + '" fill="' + color + '" stroke="var(--panel2)" stroke-width="2" data-tip="' + tip + '"/>';
+    return '<circle class="pt" style="animation-delay:' + (delay||0) + 'ms;fill:' + color + ';stroke:var(--panel2)" cx="' + cx + '" cy="' + cy + '" r="' + (r||6) + '" stroke-width="2" data-tip="' + tip + '"/>';
   }
   function seriesLine(pts,color,dash){
     var d = "M" + pts.map(function(p){ return p[0] + " " + p[1]; }).join(" L");
-    return '<path class="draw" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"'
+    return '<path class="draw" d="' + d + '" fill="none" style="stroke:' + color + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"'
       + (dash ? ' stroke-dasharray="1 8"' : '') + '/>';
   }
   function legendItem(color,label,round){
@@ -966,7 +987,7 @@
       var pts = [[90,224],[125,202],[155,216],[190,182],[220,194],[252,160],[285,172],[318,138],[350,150],[382,116],[415,128],[448,94],[482,104],[512,72],[170,238],[300,196],[430,160]];
       var cols = [PAL.mint,PAL.pink,PAL.amber,PAL.violet];
       var inner = gridLines() + yLabel("performance →")
-        + '<path class="draw" d="M70 244 L530 58" stroke="' + PAL.mint + '" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>'
+        + '<path class="draw" d="M70 244 L530 58" style="stroke:' + PAL.mint + '" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>'
         + pts.map(function(p,i){ return pt(p[0],p[1],cols[i%4],"Student record · 1 of 1,000 analysed",6.5,i*45); }).join("")
         + xLabels([[90,"low"],[300,"study / preparation →"],[512,"high"]]);
       return { title:"Performance vs preparation", note:"1,000 records · thematic",
@@ -980,7 +1001,7 @@
         + rows.map(function(r,i){
             var y = 52 + i*72;
             return '<text x="128" y="' + (y+30) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="currentColor" opacity=".75">' + r[0] + '</text>'
-              + '<rect class="hbar" style="animation-delay:' + (i*130) + 'ms" x="142" y="' + y + '" width="' + r[1] + '" height="44" rx="9" fill="' + r[2] + '" data-tip="' + r[0] + ' medals · medal patterns explored"/>';
+              + '<rect class="hbar" style="animation-delay:' + (i*130) + 'ms;fill:' + r[2] + '" x="142" y="' + y + '" width="' + r[1] + '" height="44" rx="9" data-tip="' + r[0] + ' medals · medal patterns explored"/>';
           }).join("")
         + '<text x="142" y="286" font-family="JetBrains Mono,monospace" font-size="12" fill="currentColor" opacity=".68">medal patterns · participation trends · country performance</text>';
       return { title:"Medals under the microscope", note:"thematic scale",
@@ -990,7 +1011,7 @@
     yelp: function(){
       var C = 2*Math.PI*88;
       function seg(frac,off,color,tip){
-        return '<circle cx="168" cy="150" r="88" fill="none" stroke="' + color + '" stroke-width="44" '
+        return '<circle cx="168" cy="150" r="88" fill="none" style="stroke:' + color + '" stroke-width="44" '
           + 'stroke-dasharray="' + (frac*C-4) + ' ' + C + '" stroke-dashoffset="' + (-off*C) + '" '
           + 'transform="rotate(-90 168 150)" data-tip="' + tip + '"/>';
       }
@@ -1003,7 +1024,7 @@
         + rows.map(function(r,i){
             var y = 66 + i*66;
             return '<text x="322" y="' + (y+24) + '" font-family="JetBrains Mono,monospace" font-size="12.5" fill="currentColor" opacity=".78">' + r[0] + '</text>'
-              + '<rect class="hbar" style="animation-delay:' + (i*130) + 'ms" x="322" y="' + (y+32) + '" width="' + r[1] + '" height="17" rx="6" fill="' + r[2] + '" data-tip="' + r[0] + ' polarity · TextBlob scoring"/>';
+              + '<rect class="hbar" style="animation-delay:' + (i*130) + 'ms;fill:' + r[2] + '" x="322" y="' + (y+32) + '" width="' + r[1] + '" height="17" rx="6" data-tip="' + r[0] + ' polarity · TextBlob scoring"/>';
           }).join("");
       return { title:"Review sentiment mix", note:"TextBlob · thematic",
         svg:svgWrap(inner,"Donut chart of Yelp review sentiment: positive, neutral and negative"),

@@ -191,6 +191,23 @@ section{padding-top:74px;padding-bottom:8px}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(120deg,var(--btn-a),var(--btn-b));color:var(--btn-text);box-shadow:var(--btn-shadow)}
 .btn-ghost{background:var(--panel);border-color:var(--line-strong);color:var(--text)}
+/* Home / hero Download CV: the primary action, impossible to miss */
+.btn-cv{
+  padding:16px 28px;font-size:16.5px;min-height:56px;border-radius:15px;
+  border-color:color-mix(in srgb,var(--pink) 65%,transparent);
+  box-shadow:var(--btn-shadow),0 0 0 4px color-mix(in srgb,var(--pink) 22%,transparent),inset 0 1px 0 rgba(254,234,227,.35);
+}
+.btn-cv:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn-pdf{
+  font-family:var(--font-m);font-size:10px;font-weight:700;letter-spacing:.14em;
+  padding:4px 8px;border-radius:999px;
+  background:rgba(254,234,227,.22);border:1px solid rgba(254,234,227,.45);color:var(--btn-text);
+}
+@media(max-width:560px){
+  .hero-cta{gap:10px}
+  .hero-cta .btn-cv{flex:1 1 100%;justify-content:center}
+  .hero-cta .btn-ghost{flex:1 1 0;justify-content:center;padding:13px 12px;white-space:nowrap}
+}
 .sql{
   font-family:var(--font-m);font-size:13.5px;line-height:1.75;padding:16px 18px;border-radius:14px;
   background:var(--code-bg);border:1px solid var(--code-line);color:var(--code-text);box-shadow:var(--shadow);max-width:540px;overflow-x:auto;white-space:nowrap;

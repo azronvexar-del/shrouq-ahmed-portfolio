@@ -1,5 +1,5 @@
 /* ============================================================
-   Shrouq Ahmed — AI & Analytics Engineer · Portfolio
+   Shrouq Ahmed — AI & Data Analytics · Portfolio
    js/main.js — all site behaviour (plain JavaScript, no build step)
 
    Contents
@@ -37,7 +37,7 @@
       alt:"365 Data Science certificate of achievement issued 18 November 2026 for the Machine Learning Process A-Z course" },
     { img:"assets/images/cert-itida-gigs.jpg", title:"ITIDA Gigs — Freelance Training Program", issuer:"ITIDA · eyouth",
       date:"3-month program", detail:"Graduated with the skills to work as a freelancer", color:"var(--amber)",
-      alt:"ITIDA and eyouth certificate: Shrouq Ahmed Fouad Ahmed graduated from the 3-month ITIDA Gigs freelance training program" },
+      alt:"ITIDA and eyouth certificate: Shrouq Ahmed graduated from the 3-month ITIDA Gigs freelance training program" },
     { img:"assets/images/cert-vibe.jpg", title:"Vibe Coding for Freelancing", issuer:"ITIDA · TIEC · Creativa · AMIT",
       date:"23–26 August 2026", detail:"28 hours", color:"var(--coral)",
       alt:"ITIDA certificate of achievement for 28 hours of Vibe Coding for Freelancing, 23 to 26 August 2026" }

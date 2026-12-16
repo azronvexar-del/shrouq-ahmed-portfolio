@@ -521,3 +521,130 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .lb-btn{width:44px;height:44px}
   .lb-figure img{max-height:70vh}
 }
+
+  /* ---------- responsive hardening (phone widths) ----------
+     Equal side padding everywhere; nothing may push past the
+     viewport. Grid/flex children get min-width:0 so long
+     unbreakable content (the SQL card, mono lines, IDs) can
+     never widen its column and shove the page to one side. */
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  @supports not (overflow:clip){html,body{overflow-x:hidden}}
+  *,*::before,*::after{box-sizing:border-box}
+  img,svg,video{max-width:100%}
+  main,header,footer,section{min-width:0;max-width:100%}
+  .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
+  .nav{width:100%;padding-inline:20px}
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+  .hero-grid>*,.dash,.kpi,.chart-box,.college>*,.cert,.cert-body,
+  .pdash-body>*,.pdash-grid>*,.pdash-main,.pdash-details,
+  .exp>*,.exp-card,.skill-card,.contact-grid>*,.foot>*{min-width:0;max-width:100%}
+  .kpis,.pdash-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-row{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .donut-wrap{gap:11px;min-width:0}
+  .donut{width:72px;height:72px}
+  .donut-legend{min-width:0;font-size:11px}
+  .sql{width:100%;max-width:100%}
+  .hero .lede,.sec-head p,.contact>p{max-width:100%}
+  .foot-mono,.cert-details,.cert-date,.proj-item b,.proj-item small,
+  .dash-top .t,.pdash-file,.contact-card b{overflow-wrap:anywhere}
+  .brand{min-width:0}
+  .brand>span:last-child{min-width:0}
+  .contact-card>span:nth-child(2){min-width:0}
+  .btn{max-width:100%;min-width:0}
+  .btn svg{flex:none}
+
+  @media(max-width:940px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:900px){
+    .college{grid-template-columns:minmax(0,1fr)}
+    .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .contact-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:860px){
+    .pdash-body{grid-template-columns:minmax(0,1fr)}
+    .proj-select{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:820px){
+    .skill-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:640px){
+    section{padding-top:56px}
+    .sec-head{margin-bottom:24px;gap:12px}
+    .nav{gap:10px;padding-block:10px}
+    .brand{gap:9px}
+    .brand-mark img{width:54px}
+    .brand b{font-size:15px;white-space:nowrap}
+    .brand small{font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+    .theme-btn{width:40px;height:40px}
+    .hero{padding-top:34px;padding-bottom:22px}
+    .hero-grid{gap:30px}
+    .pill{max-width:100%;font-size:11px;padding:7px 13px}
+    .hero h1{font-size:clamp(34px,10.5vw,44px);margin:18px 0 8px;overflow-wrap:break-word}
+    .hero .role{margin:0 0 12px}
+    .hero .lede{font-size:16px;margin:0 0 24px}
+    /* Buttons: CV full width, then two equal buttons,
+       one consistent 12px gap in both directions. */
+    .hero-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:24px}
+    .hero-cta .btn-cv{grid-column:1/-1;width:100%;justify-content:center;min-height:56px;border-radius:14px}
+    .hero-cta .btn-ghost{
+      width:100%;justify-content:center;text-align:center;white-space:nowrap;
+      min-height:52px;padding:13px 10px;border-radius:14px;font-size:14.5px;gap:7px;
+    }
+    .sql{font-size:12px;padding:15px 16px;border-radius:14px}
+    .dash{padding:16px}
+    .dash-top{flex-wrap:nowrap}
+    .dash-top .t{margin-left:4px;font-size:11px;letter-spacing:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dash-top .live{flex:none}
+    .kpis{gap:9px}
+    .kpi{padding:12px 10px}
+    .kpi .v{overflow-wrap:anywhere}
+    .chart-box{padding:14px 12px 8px}
+    .chart-head{flex-wrap:wrap;row-gap:2px}
+    .legend{gap:8px 14px}
+    .donut-wrap{flex-wrap:wrap;gap:10px 14px}
+    .donut{width:84px;height:84px}
+    .college{padding:24px 18px;gap:20px}
+    .college-photo{max-width:100%;padding:16px 14px}
+    .college-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .cert-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+    .cert{width:100%}
+    .pdash-bar,.pdash-slicers{padding-inline:16px}
+    .pdash-side{padding:16px}
+    .pdash-main{padding:16px}
+    .proj-select{grid-template-columns:minmax(0,1fr)}
+    .pdash-kpis{gap:8px}
+    .pdash-chartbox{padding:14px 10px 6px}
+    .pdash-details{padding:17px 16px}
+    .gh-btn{width:100%;padding-inline:14px}
+    .exp{grid-template-columns:40px minmax(0,1fr);gap:13px}
+    .exp-card{padding:19px 17px}
+    .skill-card{padding:21px 18px}
+    .lang-row{gap:10px;flex-wrap:wrap}
+    .lang-row>span:first-child{width:auto}
+    .lang-dots i{width:18px}
+    .contact{padding:28px 18px;margin-bottom:56px}
+    .contact-card{padding:15px 14px;gap:11px}
+    .foot{gap:10px 14px}
+    .foot-logo img{width:min(260px,100%)}
+    .foot-mono{font-size:11px;line-height:1.7}
+  }
+  @media(max-width:400px){
+    .hero-cta .btn-ghost{font-size:13.5px;padding-inline:6px}
+    .sql{font-size:11.5px;padding-inline:14px}
+    .kpi .l{font-size:9.5px;letter-spacing:.05em}
+    .pdash-kpis .kpi .v{font-size:17px}
+    .slicer{padding-inline:13px}
+  }
+  @media(max-width:340px){
+    .brand-mark img{width:46px}
+    .brand b{font-size:14px}
+    .brand small{font-size:8.5px}
+    .hero h1{font-size:32px}
+    .hero-cta{gap:10px}
+    .hero-cta .btn-ghost{font-size:12.5px;min-height:50px}
+    .hero-cta .btn-cv{font-size:15.5px;min-height:54px}
+    .sql{font-size:10.5px}
+    .dash{padding:13px}
+    .kpis,.pdash-kpis{gap:7px}
+  }
